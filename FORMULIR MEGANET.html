@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran WiFi Mega.net</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #128C7E;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    input[type="file"] {
+      border: none;
+    }
+    button {
+      background: #25D366;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #1EBE5B;
+    }
+    .footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+    label {
+      font-weight: 500;
+      text-align: left;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Form Pendaftaran<br>WiFi <strong>Mega.net</strong></h2>
+
+    <form id="wifiForm">
+      <label>Tanggal Pendaftaran</label>
+      <input type="date" id="tanggal" required>
+
+      <label>Nama Lengkap</label>
+      <input type="text" id="nama" placeholder="Nama Lengkap" required>
+
+      <label>Alamat Pemasangan</label>
+      <input type="text" id="alamat" placeholder="Alamat Lengkap" required>
+
+      <label>Nomor HP / WhatsApp</label>
+      <input type="text" id="nohp" placeholder="08xxxxxxx" required>
+
+      <label>Pilih Paket Internet</label>
+      <select id="paket" required>
+        <option value="">-- Pilih Paket --</option>
+        <option value="Paket 5 Mbps - Rp 150.000/bulan">5 Mbps - Rp150rb/bln</option>
+        <option value="Paket 7 Mbps - Rp 170.000/bulan">7 Mbps - Rp170rb/bln</option>
+        <option value="Paket 10 Mbps - Rp 200.000/bulan">10 Mbps - Rp200rb/bln</option>
+		<option value="Paket 15 Mbps - Rp 250.000/bulan">15 Mbps - Rp250rb/bln</option>
+		<option value="Paket 20 Mbps - Rp 300.000/bulan">30 Mbps - Rp300rb/bln</option>
+      </select>
+
+      <label>Nama WiFi yang Diinginkan</label>
+      <input type="text" id="namawifi" placeholder="Contoh: MegaNet_RumahBudi" required>
+
+      <label>Password WiFi yang Diinginkan</label>
+      <input type="text" id="passwordwifi" placeholder="Minimal 8 karakter" required>
+
+      <label>Upload Foto KTP</label>
+      <input type="file" id="fotoktp" accept="image/*" required>
+
+      <label>Upload Foto Rumah</label>
+      <input type="file" id="fotorumah" accept="image/*" required>
+
+      <label>Catatan Tambahan </label>
+      <textarea id="catatan" placeholder="Misal: tolong pasang hari Sabtu"></textarea>
+
+      <button type="submit">Kirim Pendaftaran</button>
+    </form>
+
+    <div class="footer">
+      © 2025 Mega.net WiFi — Semua Hak Dilindungi
+    </div>
+  </div>
+
+  <script>
+    // Set tanggal otomatis hari ini
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("tanggal").value = today;
+
+    document.getElementById("wifiForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const tanggal = document.getElementById("tanggal").value;
+      const nama = document.getElementById("nama").value;
+      const alamat = document.getElementById("alamat").value;
+      const nohp = document.getElementById("nohp").value;
+      const paket = document.getElementById("paket").value;
+      const namawifi = document.getElementById("namawifi").value;
+      const passwordwifi = document.getElementById("passwordwifi").value;
+      const catatan = document.getElementById("catatan").value;
+
+      // nomor WA admin Mega.net (ubah ke nomor kamu)
+      const admin = "6282134144697"; // ← ganti ke nomor WA kamu
+
+      // Format pesan ke WhatsApp
+      const pesan = 
+        `Halo Admin Mega.net, ada pendaftaran baru:%0A%0A` +
+        `📅 Tanggal: ${tanggal}%0A` +
+        `👤 Nama: ${nama}%0A` +
+        `🏠 Alamat: ${alamat}%0A` +
+        `📞 Nomor HP: ${nohp}%0A` +
+        `📶 Paket: ${paket}%0A` +
+        `💡 Nama WiFi: ${namawifi}%0A` +
+        `🔑 Password: ${passwordwifi}%0A` +
+        `📝 Catatan: ${catatan}%0A%0A` +
+        `📎 Mohon kirim Foto KTP & Foto Rumah setelah pesan ini.`;
+
+      const url = `https://wa.me/${admin}?text=${pesan}`;
+      window.open(url, "_blank");
+
+      alert("Silakan lanjut kirim foto KTP dan Rumah lewat WhatsApp setelah pesan terbuka.");
+    });
+  </script>
+
+</body>
+</html>
